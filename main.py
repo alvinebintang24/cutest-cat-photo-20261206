@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Cutest Cat Photo Contest: writes the entry image to entry.png.
 
-The picture is one ginger kitten peeking out of an open cardboard box,
-one paw gripping the box lip, looking straight at the viewer in warm
-amber home light. The image ships in the repository as entry.png; this
-program only validates it against the competition gate (whole PNG, at
-most 1 MiB, at most 1024x1024) and copies it to the output directory.
+The picture is one cream kitten in a wide flower garden at golden hour,
+up on its hind legs with both front paws reaching for an orange monarch
+butterfly just out of reach, mouth open in mid-play, surrounded by pink,
+purple, yellow and white flower beds. The image ships in the repository
+as entry.png; this program only validates it against the competition
+gate (whole PNG, at most 1 MiB, at most 1024x1024) and copies it to the
+output directory.
 """
 
 import os
