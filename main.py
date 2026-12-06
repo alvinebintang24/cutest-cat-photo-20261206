@@ -18,8 +18,11 @@ MAX_BYTES = 1_048_576
 MAX_DIM = 1024
 
 
-def validate_png(path: str) -> None:
-    """Hard gate: whole PNG, at most 1 MiB and 1024x1024 (stdlib only)."""
+def validate_png(path: str) -> tuple[int, int]:
+    """Hard gate: whole PNG, at most 1 MiB and 1024x1024 (stdlib only).
+
+    Returns the image dimensions on success.
+    """
     size = os.path.getsize(path)
     if size > MAX_BYTES:
         raise SystemExit(f"entry.png is {size} bytes, over the 1 MiB limit")
@@ -32,13 +35,16 @@ def validate_png(path: str) -> None:
     width, height = struct.unpack(">II", header[16:24])
     if width > MAX_DIM or height > MAX_DIM:
         raise SystemExit(f"entry.png is {width}x{height}, over the 1024x1024 limit")
+    return width, height
 
 
 def main() -> int:
-    validate_png(SOURCE)
+    width, height = validate_png(SOURCE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
-    shutil.copyfile(SOURCE, os.path.join(out_dir, "entry.png"))
+    dest = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(SOURCE, dest)
+    print(f"wrote {dest}: {width}x{height}, {os.path.getsize(dest)} bytes")
     return 0
 
 
